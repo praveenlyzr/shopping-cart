@@ -33,8 +33,16 @@ public class ShowImage extends HttpServlet {
 		byte[] image = dao.getImage(prodId);
 
 		if (image == null) {
-			File fnew = new File(request.getServletContext().getRealPath("images/noimage.jpg"));
-			BufferedImage originalImage = ImageIO.read(fnew);
+			String imagesDirPath = request.getServletContext().getRealPath("images");
+			File imagesDir = new File(imagesDirPath);
+			File fallback = new File(imagesDir, "noimage.jpg");
+			String canonicalImagesDir = imagesDir.getCanonicalPath();
+			String canonicalFallback = fallback.getCanonicalPath();
+			if (!canonicalFallback.startsWith(canonicalImagesDir + File.separator)) {
+				response.sendError(HttpServletResponse.SC_FORBIDDEN);
+				return;
+			}
+			BufferedImage originalImage = ImageIO.read(fallback);
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			ImageIO.write(originalImage, "jpg", baos);
 			image = baos.toByteArray();
