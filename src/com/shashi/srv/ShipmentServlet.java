@@ -55,7 +55,7 @@ public class ShipmentServlet extends HttpServlet {
 
 		rd.include(request, response);
 
-		pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+		pw.println("<script>document.getElementById('message').innerText='" + status.replace("'", "\\'") + "'</script>");
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)

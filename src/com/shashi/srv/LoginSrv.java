@@ -51,7 +51,7 @@ public class LoginSrv extends HttpServlet {
 
 			} else {
 				// Invalid;
-				RequestDispatcher rd = request.getRequestDispatcher("login.jsp?message=" + status);
+				RequestDispatcher rd = request.getRequestDispatcher("login.jsp?message=" + status.replace("'", "\\'"));
 				rd.include(request, response);
 			}
 
@@ -81,7 +81,7 @@ public class LoginSrv extends HttpServlet {
 			} else {
 				// invalid user;
 
-				RequestDispatcher rd = request.getRequestDispatcher("login.jsp?message=" + status);
+				RequestDispatcher rd = request.getRequestDispatcher("login.jsp?message=" + status.replace("'", "\\'"));
 
 				rd.forward(request, response);
 

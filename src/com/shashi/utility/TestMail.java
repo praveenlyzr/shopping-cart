@@ -24,7 +24,6 @@ public class TestMail {
 
 		} catch (MessagingException e) {
 			System.out.println("Mail Sending Failed With Error: " + e.getMessage());
-			e.printStackTrace();
 		}
 	}
 

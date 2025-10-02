@@ -80,7 +80,7 @@ public class UpdateToCart extends HttpServlet {
 
 			rd.include(request, response);
 
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			pw.println("<script>document.getElementById('message').innerText='" + status.replace("'", "\\'") + "'</script>");
 
 		} else {
 			String status = cart.updateProductToCart(userId, prodId, pQty);
@@ -89,7 +89,7 @@ public class UpdateToCart extends HttpServlet {
 
 			rd.include(request, response);
 
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			pw.println("<script>document.getElementById('message').innerText='" + status.replace("'", "\\'") + "'</script>");
 		}
 
 	}

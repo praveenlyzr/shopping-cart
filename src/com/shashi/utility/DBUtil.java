@@ -25,14 +25,13 @@ public class DBUtil {
 				try {
 					Class.forName(driverName);
 				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
+					throw new RuntimeException("Database driver not found");
 				}
 				conn = DriverManager.getConnection(connectionString, username, password);
 
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Failed to obtain DB connection");
 		}
 
 		return conn;
@@ -53,13 +52,11 @@ public class DBUtil {
 				try {
 					rs.close();
 				} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
+					// ignore
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Failed to obtain DB connection");
 		}
 	}
 
@@ -69,13 +66,11 @@ public class DBUtil {
 				try {
 					ps.close();
 				} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
+					// ignore
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Failed to obtain DB connection");
 		}
 	}
 }

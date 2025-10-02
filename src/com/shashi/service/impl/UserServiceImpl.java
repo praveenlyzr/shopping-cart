@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
 		Connection conn = DBUtil.provideConnection();
 		PreparedStatement ps = null;
 		if (conn != null) {
-			System.out.println("Connected Successfully!");
+			// connection established
 		}
 
 		try {
@@ -60,8 +60,7 @@ public class UserServiceImpl implements UserService {
 			}
 
 		} catch (SQLException e) {
-			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			status = "Error during registration";
 		}
 
 		DBUtil.closeConnection(ps);
@@ -90,8 +89,7 @@ public class UserServiceImpl implements UserService {
 				flag = true;
 
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			// ignore
 		}
 
 		DBUtil.closeConnection(con);
@@ -123,8 +121,7 @@ public class UserServiceImpl implements UserService {
 				status = "valid";
 
 		} catch (SQLException e) {
-			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			status = "Error during registration";
 		}
 
 		DBUtil.closeConnection(con);

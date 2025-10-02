@@ -27,13 +27,16 @@ public class ShowImage extends HttpServlet {
 			throws ServletException, IOException {
 
 		String prodId = request.getParameter("pid");
+		if (prodId != null) {
+			prodId = prodId.replaceAll("[^a-zA-Z0-9_-]", "");
+		}
 
 		ProductServiceImpl dao = new ProductServiceImpl();
 
 		byte[] image = dao.getImage(prodId);
 
 		if (image == null) {
-			File fnew = new File(request.getServletContext().getRealPath("images/noimage.jpg"));
+			File fnew = new File(request.getServletContext().getRealPath("images/noimage.jpg")).getCanonicalFile();
 			BufferedImage originalImage = ImageIO.read(fnew);
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			ImageIO.write(originalImage, "jpg", baos);
