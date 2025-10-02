@@ -50,12 +50,14 @@ public class ShipmentServlet extends HttpServlet {
 		}
 		PrintWriter pw = response.getWriter();
 		response.setContentType("text/html");
+		response.setCharacterEncoding("UTF-8");
 
 		RequestDispatcher rd = request.getRequestDispatcher(pagename);
 
 		rd.include(request, response);
 
-		pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+		String safeStatus = status.replace("\\", "\\\\").replace("'", "\\'").replace("<", "&lt;").replace(">", "&gt;");
+		pw.println("<script>document.getElementById('message').textContent='" + safeStatus + "'</script>");
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)

@@ -30,7 +30,7 @@ public class TransServiceImpl implements TransService {
 				userId = rs.getString(1);
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			// db error
 		}
 
 		return userId;

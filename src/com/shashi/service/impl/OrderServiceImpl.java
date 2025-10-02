@@ -96,7 +96,6 @@ public class OrderServiceImpl implements OrderService {
 
 		} catch (SQLException e) {
 			flag = false;
-			e.printStackTrace();
 		}
 
 		return flag;
@@ -124,8 +123,7 @@ public class OrderServiceImpl implements OrderService {
 				flag = true;
 
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			// db error
 		}
 
 		return flag;
@@ -288,8 +286,7 @@ public class OrderServiceImpl implements OrderService {
 			}
 
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			// db error
 		}
 
 		DBUtil.closeConnection(con);

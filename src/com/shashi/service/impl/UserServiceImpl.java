@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
 		Connection conn = DBUtil.provideConnection();
 		PreparedStatement ps = null;
 		if (conn != null) {
-			System.out.println("Connected Successfully!");
+			// connected
 		}
 
 		try {
@@ -61,7 +61,6 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(ps);
@@ -124,7 +123,6 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(con);

@@ -25,14 +25,13 @@ public class DBUtil {
 				try {
 					Class.forName(driverName);
 				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
+					throw new IllegalStateException("Database driver not found");
 				}
 				conn = DriverManager.getConnection(connectionString, username, password);
 
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new IllegalStateException("Unable to connect to database");
 		}
 
 		return conn;
@@ -58,8 +57,7 @@ public class DBUtil {
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new IllegalStateException("Unable to connect to database");
 		}
 	}
 
@@ -74,8 +72,7 @@ public class DBUtil {
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new IllegalStateException("Unable to connect to database");
 		}
 	}
 }

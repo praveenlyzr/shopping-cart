@@ -61,6 +61,7 @@ public class AddtoCart extends HttpServlet {
 		PrintWriter pw = response.getWriter();
 
 		response.setContentType("text/html");
+		response.setCharacterEncoding("UTF-8");
 		if (pQty == cartQty) {
 			String status = cart.removeProductFromCart(userId, prodId);
 
@@ -68,7 +69,8 @@ public class AddtoCart extends HttpServlet {
 
 			rd.include(request, response);
 
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			String safeStatus = status.replace("\\", "\\\\").replace("'", "\\'").replace("<", "&lt;").replace(">", "&gt;");
+			pw.println("<script>document.getElementById('message').textContent='" + safeStatus + "'</script>");
 		} else if (availableQty < pQty) {
 
 			String status = null;
@@ -97,7 +99,8 @@ public class AddtoCart extends HttpServlet {
 
 			rd.include(request, response);
 
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			String safeStatus = status.replace("\\", "\\\\").replace("'", "\\'").replace("<", "&lt;").replace(">", "&gt;");
+			pw.println("<script>document.getElementById('message').textContent='" + safeStatus + "'</script>");
 
 		} else {
 			String status = cart.updateProductToCart(userId, prodId, pQty);
@@ -106,7 +109,8 @@ public class AddtoCart extends HttpServlet {
 
 			rd.include(request, response);
 
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			String safeStatus = status.replace("\\", "\\\\").replace("'", "\\'").replace("<", "&lt;").replace(">", "&gt;");
+			pw.println("<script>document.getElementById('message').textContent='" + safeStatus + "'</script>");
 		}
 
 	}

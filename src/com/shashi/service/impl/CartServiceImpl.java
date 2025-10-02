@@ -70,7 +70,6 @@ public class CartServiceImpl implements CartService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(con);
@@ -111,7 +110,7 @@ public class CartServiceImpl implements CartService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			// db error
 		}
 
 		DBUtil.closeConnection(con);
@@ -143,7 +142,7 @@ public class CartServiceImpl implements CartService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			// db error
 		}
 
 		DBUtil.closeConnection(con);
@@ -213,7 +212,6 @@ public class CartServiceImpl implements CartService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(con);
@@ -322,7 +320,6 @@ public class CartServiceImpl implements CartService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(con);
@@ -381,7 +378,7 @@ public class CartServiceImpl implements CartService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			// db error
 		}
 
 		DBUtil.closeConnection(con);

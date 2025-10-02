@@ -56,7 +56,6 @@ public class DemandServiceImpl implements DemandService {
 
 		} catch (SQLException e) {
 			flag = false;
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(con);
@@ -107,7 +106,6 @@ public class DemandServiceImpl implements DemandService {
 
 		} catch (SQLException e) {
 			flag = false;
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(con);

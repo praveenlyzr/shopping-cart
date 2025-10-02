@@ -20,8 +20,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			// failed to send mail
 		}
 	}
 
@@ -43,7 +42,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			e.printStackTrace();
+			// failed to send mail
 		}
 	}
 
@@ -65,7 +64,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			e.printStackTrace();
+			// failed to send mail
 		}
 	}
 
@@ -92,7 +91,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			e.printStackTrace();
+			// failed to send mail
 		}
 	}
 

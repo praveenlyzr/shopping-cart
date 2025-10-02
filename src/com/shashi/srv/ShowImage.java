@@ -27,6 +27,10 @@ public class ShowImage extends HttpServlet {
 			throws ServletException, IOException {
 
 		String prodId = request.getParameter("pid");
+		if (prodId != null && (prodId.contains("..") || prodId.contains("/") || prodId.contains("\\"))) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+			return;
+		}
 
 		ProductServiceImpl dao = new ProductServiceImpl();
 
@@ -43,7 +47,7 @@ public class ShowImage extends HttpServlet {
 		ServletOutputStream sos = null;
 
 		sos = response.getOutputStream();
-
+		response.setContentType("image/jpeg");
 		sos.write(image);
 
 	}
