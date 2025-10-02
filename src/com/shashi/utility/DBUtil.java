@@ -25,14 +25,13 @@ public class DBUtil {
 				try {
 					Class.forName(driverName);
 				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
+					throw new RuntimeException("Database driver not found", e);
 				}
 				conn = DriverManager.getConnection(connectionString, username, password);
 
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Unable to establish database connection", e);
 		}
 
 		return conn;

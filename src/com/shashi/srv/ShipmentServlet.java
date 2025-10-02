@@ -48,14 +48,10 @@ public class ShipmentServlet extends HttpServlet {
 		} else {
 			MailMessage.orderShipped(userName, new UserServiceImpl().getFName(userName), orderId, amount);
 		}
-		PrintWriter pw = response.getWriter();
+		request.setAttribute("message", status);
 		response.setContentType("text/html");
-
 		RequestDispatcher rd = request.getRequestDispatcher(pagename);
-
 		rd.include(request, response);
-
-		pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)

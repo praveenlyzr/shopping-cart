@@ -33,18 +33,17 @@ public class ShowImage extends HttpServlet {
 		byte[] image = dao.getImage(prodId);
 
 		if (image == null) {
-			File fnew = new File(request.getServletContext().getRealPath("images/noimage.jpg"));
+			File fnew = new File(request.getServletContext().getRealPath("images/noimage.jpg")).getCanonicalFile();
 			BufferedImage originalImage = ImageIO.read(fnew);
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			ImageIO.write(originalImage, "jpg", baos);
 			image = baos.toByteArray();
 		}
 
-		ServletOutputStream sos = null;
-
-		sos = response.getOutputStream();
-
+		response.setContentType("image/jpeg");
+		ServletOutputStream sos = response.getOutputStream();
 		sos.write(image);
+		sos.flush();
 
 	}
 

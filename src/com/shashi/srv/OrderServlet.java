@@ -35,14 +35,10 @@ public class OrderServlet extends HttpServlet {
 		double paidAmount = Double.parseDouble(request.getParameter("amount"));
 		String status = new OrderServiceImpl().paymentSuccess(userName, paidAmount);
 
-		PrintWriter pw = response.getWriter();
+		request.setAttribute("message", status);
 		response.setContentType("text/html");
-
 		RequestDispatcher rd = request.getRequestDispatcher("orderDetails.jsp");
-
 		rd.include(request, response);
-
-		pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)

@@ -64,7 +64,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -101,7 +101,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -145,7 +145,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -174,7 +174,7 @@ public class ProductServiceImpl implements ProductService {
 				status = "Price Updated Successfully!";
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -214,7 +214,7 @@ public class ProductServiceImpl implements ProductService {
 			}
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -255,7 +255,7 @@ public class ProductServiceImpl implements ProductService {
 			}
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -300,7 +300,7 @@ public class ProductServiceImpl implements ProductService {
 			}
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -331,7 +331,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -369,7 +369,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -432,7 +432,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -463,7 +463,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -494,7 +494,7 @@ public class ProductServiceImpl implements ProductService {
 				flag = true;
 		} catch (SQLException e) {
 			flag = false;
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -525,7 +525,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);

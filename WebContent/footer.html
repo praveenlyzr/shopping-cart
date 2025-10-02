@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet"
-	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
 <script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha384-C8wYQG7x9oTi27C/7hECszO2vCuxnxOQk4LLx7sMMEZe7qVD/3GQ/ffNk31i7x12" crossorigin="anonymous"></script>
 <script
-	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js" integrity="sha384-aJ21DozWJoZ3Ep8zS4x+h0/pk3jcbQfVIAtF5NCzlyL+G5kZZgvdU0vb5Qpeu3K+" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="css/changes.css">
 </head>
 <body style="background-color: #E6F9E6;">
@@ -44,6 +44,7 @@
 				</div>
 				<div class="col-md-8">
 					<form action="fansMessage" method="post">
+						<input type="hidden" name="_csrf" value="${_csrf.token}">
 						<div class="row">
 							<div class="col-sm-6 form-group">
 								<input class="form-control" id="name" name="name"

@@ -61,7 +61,6 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(ps);
@@ -91,7 +90,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -124,7 +123,6 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
 		}
 
 		DBUtil.closeConnection(con);
@@ -162,7 +160,7 @@ public class UserServiceImpl implements UserService {
 			}
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			
 		}
 
 		DBUtil.closeConnection(con);
@@ -196,7 +194,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			
 		}
 
 		return fname;
@@ -222,7 +220,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			
 		}
 
 		return userAddr;
