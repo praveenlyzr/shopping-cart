@@ -51,11 +51,10 @@ public class ShipmentServlet extends HttpServlet {
 		PrintWriter pw = response.getWriter();
 		response.setContentType("text/html");
 
+		request.setAttribute("message", status);
 		RequestDispatcher rd = request.getRequestDispatcher(pagename);
-
-		rd.include(request, response);
-
-		pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+		rd.forward(request, response);
+		return;
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)

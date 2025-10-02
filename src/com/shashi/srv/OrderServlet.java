@@ -38,11 +38,10 @@ public class OrderServlet extends HttpServlet {
 		PrintWriter pw = response.getWriter();
 		response.setContentType("text/html");
 
+		request.setAttribute("message", status);
 		RequestDispatcher rd = request.getRequestDispatcher("orderDetails.jsp");
-
-		rd.include(request, response);
-
-		pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+		rd.forward(request, response);
+		return;
 	}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
