@@ -27,6 +27,9 @@ public class ShowImage extends HttpServlet {
 			throws ServletException, IOException {
 
 		String prodId = request.getParameter("pid");
+		if (prodId != null) {
+			prodId = prodId.replace("..", "");
+		}
 
 		ProductServiceImpl dao = new ProductServiceImpl();
 

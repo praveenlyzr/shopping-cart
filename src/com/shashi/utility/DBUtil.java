@@ -25,14 +25,13 @@ public class DBUtil {
 				try {
 					Class.forName(driverName);
 				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
+					throw new RuntimeException("Database driver not found", e);
 				}
 				conn = DriverManager.getConnection(connectionString, username, password);
 
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Unable to establish database connection", e);
 		}
 
 		return conn;
@@ -53,13 +52,11 @@ public class DBUtil {
 				try {
 					rs.close();
 				} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
+					throw new RuntimeException("Failed to close ResultSet", e);
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Failed to close ResultSet", e);
 		}
 	}
 
@@ -69,13 +66,11 @@ public class DBUtil {
 				try {
 					ps.close();
 				} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
+					throw new RuntimeException("Failed to close PreparedStatement", e);
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Failed to close PreparedStatement", e);
 		}
 	}
 }

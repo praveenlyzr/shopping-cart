@@ -61,7 +61,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			throw new RuntimeException("Database error during user registration", e);
 		}
 
 		DBUtil.closeConnection(ps);
@@ -90,8 +90,7 @@ public class UserServiceImpl implements UserService {
 				flag = true;
 
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Database error while checking registration", e);
 		}
 
 		DBUtil.closeConnection(con);
@@ -124,7 +123,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			throw new RuntimeException("Database error while validating credentials", e);
 		}
 
 		DBUtil.closeConnection(con);
@@ -162,7 +161,7 @@ public class UserServiceImpl implements UserService {
 			}
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			throw new RuntimeException("Database error while fetching user details", e);
 		}
 
 		DBUtil.closeConnection(con);
@@ -196,7 +195,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			throw new RuntimeException("Database error while fetching first name", e);
 		}
 
 		return fname;
@@ -222,7 +221,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			throw new RuntimeException("Database error while getting user address", e);
 		}
 
 		return userAddr;

@@ -192,7 +192,8 @@
           var value = config[property];
           var valueType = value && Util.isElement(value) ? 'element' : toType(value);
 
-          if (!new RegExp(expectedTypes).test(valueType)) {
+          var safeExpectedTypes = String(expectedTypes).replace(/[^a-zA-Z|]/g, '');
+          if (!new RegExp('^(' + safeExpectedTypes + ')$').test(valueType)) {
             throw new Error(componentName.toUpperCase() + ": " + ("Option \"" + property + "\" provided type \"" + valueType + "\" ") + ("but expected type \"" + expectedTypes + "\"."));
           }
         }

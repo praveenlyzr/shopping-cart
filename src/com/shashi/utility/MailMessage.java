@@ -20,8 +20,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			throw new RuntimeException("Failed to send registration email", e);
 		}
 	}
 
@@ -43,7 +42,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			e.printStackTrace();
+			throw new RuntimeException("Failed to send transaction email", e);
 		}
 	}
 
@@ -65,7 +64,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			e.printStackTrace();
+			throw new RuntimeException("Failed to send shipped email", e);
 		}
 	}
 
@@ -92,7 +91,7 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(recipient, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			e.printStackTrace();
+			throw new RuntimeException("Failed to send availability email", e);
 		}
 	}
 
@@ -100,7 +99,6 @@ public class MailMessage {
 		try {
 			JavaMailUtil.sendMail(toEmailId, subject, htmlTextMessage);
 		} catch (MessagingException e) {
-			e.printStackTrace();
 			return "FAILURE";
 		}
 		return "SUCCESS";

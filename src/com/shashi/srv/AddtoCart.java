@@ -64,11 +64,9 @@ public class AddtoCart extends HttpServlet {
 		if (pQty == cartQty) {
 			String status = cart.removeProductFromCart(userId, prodId);
 
+			request.setAttribute("message", status);
 			RequestDispatcher rd = request.getRequestDispatcher("userHome.jsp");
-
-			rd.include(request, response);
-
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			rd.forward(request, response);
 		} else if (availableQty < pQty) {
 
 			String status = null;
@@ -93,20 +91,16 @@ public class AddtoCart extends HttpServlet {
 				status += "<br/>Later, We Will Mail You when " + product.getProdName()
 						+ " will be available into the Store!";
 
+			request.setAttribute("message", status);
 			RequestDispatcher rd = request.getRequestDispatcher("cartDetails.jsp");
-
-			rd.include(request, response);
-
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			rd.forward(request, response);
 
 		} else {
 			String status = cart.updateProductToCart(userId, prodId, pQty);
 
+			request.setAttribute("message", status);
 			RequestDispatcher rd = request.getRequestDispatcher("userHome.jsp");
-
-			rd.include(request, response);
-
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			rd.forward(request, response);
 		}
 
 	}
