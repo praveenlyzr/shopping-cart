@@ -30,7 +30,7 @@ public class TransServiceImpl implements TransService {
 				userId = rs.getString(1);
 
 		} catch (SQLException e) {
-			e.printStackTrace();
+			System.err.println("Database error while fetching transaction user: " + e.getMessage());
 		}
 
 		return userId;

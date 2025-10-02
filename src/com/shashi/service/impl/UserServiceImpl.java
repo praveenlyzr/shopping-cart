@@ -61,7 +61,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			System.err.println("Database error in UserServiceImpl: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(ps);
@@ -124,7 +124,7 @@ public class UserServiceImpl implements UserService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			System.err.println("Database error in UserServiceImpl: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);

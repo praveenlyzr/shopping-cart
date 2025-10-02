@@ -56,7 +56,7 @@ public class DemandServiceImpl implements DemandService {
 
 		} catch (SQLException e) {
 			flag = false;
-			e.printStackTrace();
+			System.err.println("Database error in DemandServiceImpl: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);
@@ -107,7 +107,7 @@ public class DemandServiceImpl implements DemandService {
 
 		} catch (SQLException e) {
 			flag = false;
-			e.printStackTrace();
+			System.err.println("Database error in DemandServiceImpl: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);

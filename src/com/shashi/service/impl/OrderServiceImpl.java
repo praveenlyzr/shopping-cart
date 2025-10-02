@@ -96,7 +96,7 @@ public class OrderServiceImpl implements OrderService {
 
 		} catch (SQLException e) {
 			flag = false;
-			e.printStackTrace();
+			System.err.println("Database error while adding order: " + e.getMessage());
 		}
 
 		return flag;
@@ -124,8 +124,7 @@ public class OrderServiceImpl implements OrderService {
 				flag = true;
 
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.err.println("Database error while updating shipment: " + e.getMessage());
 		}
 
 		return flag;
@@ -153,7 +152,7 @@ public class OrderServiceImpl implements OrderService {
 
 		} catch (SQLException e) {
 			count = 0;
-			e.printStackTrace();
+			System.err.println("Database error while counting sold items: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);
@@ -189,7 +188,7 @@ public class OrderServiceImpl implements OrderService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			System.err.println("Database error while fetching orders: " + e.getMessage());
 		}
 
 		return orderList;
@@ -222,7 +221,7 @@ public class OrderServiceImpl implements OrderService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			System.err.println("Database error while fetching orders: " + e.getMessage());
 		}
 
 		return orderList;
@@ -261,7 +260,7 @@ public class OrderServiceImpl implements OrderService {
 
 		} catch (SQLException e) {
 
-			e.printStackTrace();
+			System.err.println("Database error while fetching orders: " + e.getMessage());
 		}
 
 		return orderList;
@@ -288,8 +287,7 @@ public class OrderServiceImpl implements OrderService {
 			}
 
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.err.println("Database error while updating shipment: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);

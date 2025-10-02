@@ -64,7 +64,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			System.err.println("Database error in ProductServiceImpl: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);
@@ -101,7 +101,7 @@ public class ProductServiceImpl implements ProductService {
 
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			System.err.println("Database error in ProductServiceImpl: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);
@@ -174,7 +174,7 @@ public class ProductServiceImpl implements ProductService {
 				status = "Price Updated Successfully!";
 		} catch (SQLException e) {
 			status = "Error: " + e.getMessage();
-			e.printStackTrace();
+			System.err.println("Database error in ProductServiceImpl: " + e.getMessage());
 		}
 
 		DBUtil.closeConnection(con);

@@ -25,14 +25,13 @@ public class DBUtil {
 				try {
 					Class.forName(driverName);
 				} catch (ClassNotFoundException e) {
-					e.printStackTrace();
+					System.err.println("JDBC Driver not found: " + e.getMessage());
 				}
 				conn = DriverManager.getConnection(connectionString, username, password);
 
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.err.println("Database connection error: " + e.getMessage());
 		}
 
 		return conn;
@@ -58,8 +57,7 @@ public class DBUtil {
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.err.println("Database connection error: " + e.getMessage());
 		}
 	}
 
@@ -74,8 +72,7 @@ public class DBUtil {
 				}
 			}
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.err.println("Database connection error: " + e.getMessage());
 		}
 	}
 }

@@ -54,10 +54,6 @@ public class UpdateToCart extends HttpServlet {
 
 		int availableQty = product.getProdQuantity();
 
-		PrintWriter pw = response.getWriter();
-
-		response.setContentType("text/html");
-
 		if (availableQty < pQty) {
 
 			String status = cart.updateProductToCart(userId, prodId, availableQty);
@@ -76,20 +72,16 @@ public class UpdateToCart extends HttpServlet {
 				status += "<br/>Later, We Will Mail You when " + product.getProdName()
 						+ " will be available into the Store!";
 
+			request.setAttribute("message", status);
 			RequestDispatcher rd = request.getRequestDispatcher("cartDetails.jsp");
-
-			rd.include(request, response);
-
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			rd.forward(request, response);
 
 		} else {
 			String status = cart.updateProductToCart(userId, prodId, pQty);
 
+			request.setAttribute("message", status);
 			RequestDispatcher rd = request.getRequestDispatcher("cartDetails.jsp");
-
-			rd.include(request, response);
-
-			pw.println("<script>document.getElementById('message').innerHTML='" + status + "'</script>");
+			rd.forward(request, response);
 		}
 
 	}

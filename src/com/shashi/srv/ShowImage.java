@@ -27,6 +27,9 @@ public class ShowImage extends HttpServlet {
 			throws ServletException, IOException {
 
 		String prodId = request.getParameter("pid");
+		if (prodId != null) {
+			prodId = prodId.replaceAll("[^A-Za-z0-9_-]", "");
+		}
 
 		ProductServiceImpl dao = new ProductServiceImpl();
 
@@ -40,11 +43,10 @@ public class ShowImage extends HttpServlet {
 			image = baos.toByteArray();
 		}
 
-		ServletOutputStream sos = null;
-
-		sos = response.getOutputStream();
-
+		ServletOutputStream sos = response.getOutputStream();
+		response.setContentType("image/jpeg");
 		sos.write(image);
+		sos.flush();
 
 	}
 
